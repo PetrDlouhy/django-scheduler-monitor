@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The dashboard pins vis-timeline from unpkg.com with SRI hashes, so a
+  tampered CDN file is refused instead of running in a staff session.
+
 ## 0.3.2
 
 - A `Cycling` + SIGTERM stop on a one-off dyno is classified `timed_out`, no

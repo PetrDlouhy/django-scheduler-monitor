@@ -1,4 +1,5 @@
 import json
+import re
 
 import pytest
 from django.contrib.auth.models import User
@@ -131,3 +132,12 @@ def test_merges_roundtrip(staff_client):
     staff_client.post(url, json.dumps({"merges": [], "splits": []}),
                       content_type="application/json")
     assert LaneOverride.objects.count() == 0
+
+
+def test_third_party_assets_are_pinned_by_integrity_hash(staff_client):
+    resp = staff_client.get(reverse("scheduler_monitor:dashboard"))
+    html = resp.content.decode()
+    tags = re.findall(r"<(?:script|link)\b[^>]*https://[^>]*>", html)
+    assert tags
+    for tag in tags:
+        assert 'integrity="sha384-' in tag and 'crossorigin="anonymous"' in tag, tag
