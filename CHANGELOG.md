@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.3
 
 - The dashboard pins vis-timeline from unpkg.com with SRI hashes, so a
   tampered CDN file is refused instead of running in a staff session.
